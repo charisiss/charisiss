@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { getCustomerDetail } from "@/lib/erp/dal";
 import { centsToEuroInput, daysUntil, formatMoney } from "@/lib/erp/money";
+import { AutoSubmitSelect } from "../../auto-submit-select";
 import {
   createAssetAction,
   createPaymentAction,
@@ -11,6 +12,7 @@ import {
   deleteCustomerAction,
   deletePaymentAction,
   updateCustomerAction,
+  updateTimeEntryStatusAction,
 } from "../../actions";
 import {
   DangerButton,
@@ -22,6 +24,12 @@ import {
   SubmitButton,
   Table,
 } from "../../ui";
+
+const statusOptions = [
+  { value: "unbilled", label: "Unbilled" },
+  { value: "billed", label: "Billed" },
+  { value: "paid", label: "Paid" },
+];
 
 export default async function CustomerDetailPage({
   params,
@@ -252,7 +260,22 @@ export default async function CustomerDetailPage({
                 <td className="py-2 pr-3">
                   {formatMoney(entry.amountCents, customer.currency)}
                 </td>
-                <td className="py-2 pr-3 capitalize">{entry.billingStatus}</td>
+                <td className="py-2 pr-3">
+                  <form action={updateTimeEntryStatusAction}>
+                    <input type="hidden" name="id" value={entry.id} />
+                    <input type="hidden" name="customerId" value={customer.id} />
+                    <input
+                      type="hidden"
+                      name="returnTo"
+                      value={`/admin/customers/${customer.id}`}
+                    />
+                    <AutoSubmitSelect
+                      name="billingStatus"
+                      defaultValue={entry.billingStatus}
+                      options={statusOptions}
+                    />
+                  </form>
+                </td>
                 <td className="py-2 pr-3 text-muted">
                   {entry.isRecurring
                     ? `${entry.recurrenceInterval ?? "monthly"} · next ${entry.nextDueOn ?? "—"}`

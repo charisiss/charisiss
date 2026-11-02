@@ -155,7 +155,7 @@ export async function updateTimeEntryStatusAction(formData: FormData) {
   const customerId = formString(formData, "customerId");
   await updateTimeEntryStatus(id, status);
   revalidateErp(customerId || undefined);
-  await finish("/admin/time", "Billing status updated");
+  await finish(returnPath(formData, "/admin/time"), "Billing status updated");
 }
 
 export async function deleteTimeEntryAction(formData: FormData) {
