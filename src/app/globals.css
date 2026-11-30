@@ -77,52 +77,31 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Shared hover text slide — soft rise instead of a hard kick */
-.hover-swap {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-  vertical-align: top;
-}
-
-.hover-swap > span {
-  display: block;
+/* Side-slide hover: interpolate translateX so it glides, not snaps */
+.hover-slide {
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
   transition:
-    transform 0.7s var(--ease-out-expo),
-    color 0.7s var(--ease-out-expo);
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.hover-swap > span:last-child {
-  position: absolute;
-  inset: 0;
-  transform: translate3d(0, 110%, 0);
+.group:hover .hover-slide,
+.group:focus-visible .hover-slide {
+  transform: translate3d(1rem, 0, 0);
   color: var(--accent);
 }
 
-.group:hover .hover-swap > span:first-child,
-.group:focus-visible .hover-swap > span:first-child {
-  transform: translate3d(0, -110%, 0);
-}
-
-.group:hover .hover-swap > span:last-child,
-.group:focus-visible .hover-swap > span:last-child {
-  transform: translate3d(0, 0, 0);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hover-swap > span {
+  .hover-slide {
     transition: color 0.2s ease;
+    will-change: auto;
   }
 
-  .group:hover .hover-swap > span:first-child,
-  .group:focus-visible .hover-swap > span:first-child {
-    transform: none;
-    color: var(--accent);
-  }
-
-  .group:hover .hover-swap > span:last-child,
-  .group:focus-visible .hover-swap > span:last-child {
-    transform: translate3d(0, 110%, 0);
+  .group:hover .hover-slide,
+  .group:focus-visible .hover-slide {
+    transform: translate3d(0, 0, 0);
   }
 }
 
