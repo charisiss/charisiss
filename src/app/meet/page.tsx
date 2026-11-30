@@ -30,6 +30,7 @@ export default function MeetPage() {
               className="h-[800px] w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
+              allow="clipboard-write"
               data-lenis-prevent
             />
           </div>

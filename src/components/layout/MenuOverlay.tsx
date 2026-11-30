@@ -94,8 +94,9 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                       <span className="w-8 text-xs font-medium tabular-nums text-muted md:text-sm">
                         0{i + 1}
                       </span>
-                      <span className="text-[13vw] font-semibold leading-[0.95] tracking-tight text-foreground transition-[color,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:text-accent group-focus-visible:text-accent md:text-[7.5vw] lg:text-[6.5vw]">
-                        {link.label}
+                      <span className="hover-swap text-[13vw] font-semibold leading-[0.95] tracking-tight text-foreground md:text-[7.5vw] lg:text-[6.5vw]">
+                        <span>{link.label}</span>
+                        <span aria-hidden>{link.label}</span>
                       </span>
                     </Link>
                   </motion.div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons/SocialIcons";
 import { Reveal } from "@/components/motion/Reveal";
 import { testimonials } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
@@ -60,18 +61,20 @@ export function Testimonials() {
               bounds.left === 0 ? "invisible" : ""
             }`}
           >
-            <span className="relative mr-3 block h-px w-24 overflow-hidden bg-line">
+            <span className="relative mr-3 block h-px w-24 shrink-0 overflow-hidden bg-line">
               <motion.span
                 className="absolute inset-0 origin-left bg-accent"
                 style={{ scaleX: progressScale }}
               />
             </span>
-            <CarouselButton label="Previous testimonial" onClick={() => go(-1)} disabled={atStart}>
-              ←
-            </CarouselButton>
-            <CarouselButton label="Next testimonial" onClick={() => go(1)} disabled={atEnd}>
-              →
-            </CarouselButton>
+            <div className="flex items-center gap-3">
+              <CarouselButton label="Previous testimonial" onClick={() => go(-1)} disabled={atStart}>
+                <ArrowLeftIcon className="size-5" />
+              </CarouselButton>
+              <CarouselButton label="Next testimonial" onClick={() => go(1)} disabled={atEnd}>
+                <ArrowRightIcon className="size-5" />
+              </CarouselButton>
+            </div>
           </Reveal>
         </div>
 
@@ -150,7 +153,7 @@ function CarouselButton({
   label: string;
   onClick: () => void;
   disabled?: boolean;
-  children: string;
+  children: ReactNode;
 }) {
   return (
     <button
@@ -158,7 +161,7 @@ function CarouselButton({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="flex size-12 items-center justify-center rounded-full border border-line text-lg transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30"
+      className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-line text-foreground transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30"
     >
       {children}
     </button>

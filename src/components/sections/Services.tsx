@@ -27,8 +27,11 @@ export function Services() {
                 <span className="text-sm font-medium tabular-nums text-muted md:col-span-1 md:pt-3">
                   0{i + 1}
                 </span>
-                <h3 className="text-4xl font-semibold tracking-[-0.03em] transition-[color,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3 group-hover:text-accent md:col-span-4 md:text-6xl">
-                  {skill.title}
+                <h3 className="md:col-span-4">
+                  <span className="hover-swap text-4xl font-semibold tracking-[-0.03em] md:text-6xl">
+                    <span>{skill.title}</span>
+                    <span aria-hidden>{skill.title}</span>
+                  </span>
                 </h3>
                 <p className="max-w-md leading-relaxed text-foreground/70 md:col-span-3 md:pt-3">
                   {skill.description}

@@ -16,10 +16,11 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://*.neon.tech https://*.neonauth.c-7.eu-central-1.aws.neon.tech https://accounts.google.com",
+      "connect-src 'self' https://*.neon.tech https://*.neonauth.c-7.eu-central-1.aws.neon.tech https://accounts.google.com https://calendar.google.com",
+      "frame-src 'self' https://calendar.google.com https://*.google.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
-      "form-action 'self' https://accounts.google.com",
+      "form-action 'self' https://accounts.google.com https://calendar.google.com",
     ].join("; "),
   },
 ];
